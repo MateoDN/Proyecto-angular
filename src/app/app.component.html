@@ -1,0 +1,72 @@
+<div class="wrapper">
+  <div class="card">
+    <h1>Crear cuenta</h1>
+    <p class="subtitle">Completa los campos para registrarte.</p>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <!-- Nombre -->
+      <div class="field">
+        <label for="nombre">Nombre</label>
+        <input
+          id="nombre"
+          type="text"
+          formControlName="nombre"
+          placeholder="Tu nombre"
+        />
+        <div class="error" *ngIf="f['nombre'].touched && f['nombre'].invalid">
+          <small *ngIf="showError('nombre','required')">El nombre es obligatorio.</small>
+          <small *ngIf="showError('nombre','minlength')">Mínimo 2 caracteres.</small>
+        </div>
+      </div>
+
+      <!-- Apellido -->
+      <div class="field">
+        <label for="apellido">Apellido</label>
+        <input
+          id="apellido"
+          type="text"
+          formControlName="apellido"
+          placeholder="Tu apellido"
+        />
+        <div class="error" *ngIf="f['apellido'].touched && f['apellido'].invalid">
+          <small *ngIf="showError('apellido','required')">El apellido es obligatorio.</small>
+          <small *ngIf="showError('apellido','minlength')">Mínimo 2 caracteres.</small>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="nombre@correo.com"
+        />
+        <div class="error" *ngIf="f['email'].touched && f['email'].invalid">
+          <small *ngIf="showError('email','required')">El email es obligatorio.</small>
+          <small *ngIf="showError('email','email')">Formato de email inválido.</small>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="field">
+        <label for="password">Contraseña</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Mínimo 6 caracteres"
+        />
+        <div class="error" *ngIf="f['password'].touched && f['password'].invalid">
+          <small *ngIf="showError('password','required')">La contraseña es obligatoria.</small>
+          <small *ngIf="showError('password','minlength')">Mínimo 6 caracteres.</small>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="form.invalid">
+        Crear cuenta
+      </button>
+    </form>
+  </div>
+</div>
